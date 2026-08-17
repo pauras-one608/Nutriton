@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Delete Blog | NutriTrack{% endblock %}
+{% block content %}
+<div class="form-card small"><h1>Delete blog?</h1><p>Are you sure you want to delete <b>{{ post.title }}</b>?</p>
+<form method="post">{% csrf_token %}<button class="danger-btn">Yes, Delete</button> <a class="secondary-btn" href="{% url 'blog_detail' post.pk %}">Cancel</a></form></div>
+{% endblock %}

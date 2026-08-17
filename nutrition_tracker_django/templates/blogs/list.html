@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Blogs | NutriTrack{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div><p class="eyebrow">KNOWLEDGE</p><h1>Nutrition & Wellness Blogs</h1><p class="subtext">Read practical articles and wellness tips.</p></div>
+    <a class="primary-btn" href="{% url 'blog_create' %}">+ New Blog</a>
+</div>
+<form class="search" method="get"><input name="q" value="{{ query }}" placeholder="Search blogs..."><button>Search</button></form>
+<div class="blog-grid">
+{% for post in posts %}
+<article class="blog-card"><p class="eyebrow">{{ post.created_at|date:"d M Y" }}</p><h2>{{ post.title }}</h2><p>{{ post.excerpt|default:post.content|truncatewords:28 }}</p><a href="{% url 'blog_detail' post.pk %}">Read article →</a></article>
+{% empty %}<p class="empty">No blog posts found.</p>{% endfor %}
+</div>
+{% endblock %}
